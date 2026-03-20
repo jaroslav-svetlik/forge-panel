@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f6efe8;
+  --foreground: #0f1720;
+  --surface: rgba(255, 250, 244, 0.72);
+  --surface-strong: rgba(255, 250, 244, 0.9);
+  --border: rgba(15, 23, 32, 0.08);
+  --muted: #667085;
+  --brand: #c98a42;
+  --brand-deep: #8f5b1e;
+  --brand-ink: #20285d;
+  --success: #1f7a4a;
+  --warning: #a16a1c;
+  --danger: #b33c32;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(201, 106, 61, 0.18), transparent 38%),
+    radial-gradient(circle at bottom right, rgba(51, 91, 76, 0.16), transparent 28%),
+    var(--background);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--foreground);
+  background-image:
+    radial-gradient(circle at top left, rgba(201, 106, 61, 0.15), transparent 36%),
+    radial-gradient(circle at bottom right, rgba(51, 91, 76, 0.12), transparent 24%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.2));
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.panel-surface {
+  background: var(--surface);
+  backdrop-filter: blur(24px);
+}
+
+.panel-surface-strong {
+  background: var(--surface-strong);
+  backdrop-filter: blur(30px);
+}
+
+.forge-glow {
+  position: relative;
+}
+
+.forge-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.8), transparent 45%),
+    linear-gradient(135deg, rgba(201, 138, 66, 0.36), rgba(32, 40, 93, 0.18));
+  filter: blur(18px);
+  opacity: 0.75;
+}
+
+.dashboard-grid {
+  background-image:
+    linear-gradient(rgba(215, 196, 169, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(215, 196, 169, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}

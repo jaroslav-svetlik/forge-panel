@@ -1,0 +1,20 @@
+[Unit]
+Description=ForgePanel API Daemon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=forgepanel
+Group=forgepanel
+WorkingDirectory=/opt/forgepanel
+EnvironmentFile=/etc/forgepanel/api.env
+ExecStart=/opt/forgepanel/bin/forgepanel-api
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

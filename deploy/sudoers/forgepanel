@@ -1,0 +1,8 @@
+Defaults:forgepanel !requiretty
+
+forgepanel ALL=(root) NOPASSWD: /usr/bin/install
+forgepanel ALL=(root) NOPASSWD: /usr/bin/chmod
+forgepanel ALL=(root) NOPASSWD: /usr/bin/chown
+forgepanel ALL=(root) NOPASSWD: /usr/bin/ln
+forgepanel ALL=(root) NOPASSWD: /usr/sbin/nginx
+forgepanel ALL=(root) NOPASSWD: /usr/bin/systemctl reload nginx

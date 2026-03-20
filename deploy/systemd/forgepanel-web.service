@@ -1,0 +1,21 @@
+[Unit]
+Description=ForgePanel Web UI
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=forgepanel
+Group=forgepanel
+WorkingDirectory=/opt/forgepanel/web
+EnvironmentFile=/etc/forgepanel/web.env
+ExecStart=/usr/bin/env node server.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+
